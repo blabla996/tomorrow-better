@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Mejórate</title>
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#1F4E79"/>
+  <!-- Rising sun -->
+  <path d="M128 400 A128 128 0 0 1 384 400 Z" fill="#F2B544"/>
+  <!-- Horizon -->
+  <rect x="80" y="392" width="352" height="20" rx="10" fill="#FBF8F3"/>
+  <!-- Sprout -->
+  <g fill="#FBF8F3" stroke="#1F4E79" stroke-width="10" stroke-linejoin="round" paint-order="stroke">
+    <path d="M256 396 V272" fill="none" stroke="#FBF8F3" stroke-width="24" stroke-linecap="round"/>
+    <path d="M256 304 C 192 308 140 268 132 196 C 204 188 252 228 256 304 Z"/>
+    <path d="M256 258 C 266 188 316 146 384 144 C 382 214 330 260 256 258 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+/*
+ * Design tokens — the ONLY source of colors and fonts (SPEC §13.2).
+ * All contrast pairs were checked: text >= 7:1, borders >= 4.5:1.
+ * Sizes use rem so the UI grows with the system font size (CLAUDE.md §4).
+ */
+@theme {
+  --color-*: initial;
+
+  --color-bg: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-text: #1b1f2a;
+  --color-text-muted: #3f4656;
+  --color-primary: #1f4e79;
+  --color-on-primary: #ffffff;
+  --color-selected: #e4ecf4;
+  --color-growth: #0e5e58;
+  --color-on-growth: #ffffff;
+  --color-coin: #f2b544;
+  --color-on-coin: #1b1f2a;
+  --color-border: #3f4656;
+
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* Dark palette: automatic (system) or forced from Ajustes. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) {
+    --color-bg: #121722;
+    --color-surface: #1c2331;
+    --color-text: #f2f4f8;
+    --color-text-muted: #c9cfda;
+    --color-primary: #9cc3f0;
+    --color-on-primary: #121722;
+    --color-selected: #24364f;
+    --color-growth: #8fd3c8;
+    --color-on-growth: #121722;
+    --color-coin: #f2b544;
+    --color-on-coin: #121722;
+    --color-border: #c9cfda;
+  }
+}
+
+:root.theme-dark {
+  --color-bg: #121722;
+  --color-surface: #1c2331;
+  --color-text: #f2f4f8;
+  --color-text-muted: #c9cfda;
+  --color-primary: #9cc3f0;
+  --color-on-primary: #121722;
+  --color-selected: #24364f;
+  --color-growth: #8fd3c8;
+  --color-on-growth: #121722;
+  --color-coin: #f2b544;
+  --color-on-coin: #121722;
+  --color-border: #c9cfda;
+}
+
+/* High contrast mode (Ajustes): pure black on white, thicker borders. */
+:root.high-contrast {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #000000;
+  --color-primary: #00264d;
+  --color-on-primary: #ffffff;
+  --color-selected: #d6e4f2;
+  --color-growth: #003d38;
+  --color-on-growth: #ffffff;
+  --color-coin: #f2b544;
+  --color-on-coin: #000000;
+  --color-border: #000000;
+}

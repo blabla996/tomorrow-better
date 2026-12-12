@@ -1,166 +1,177 @@
-# Mañana, mejor — Guía del proyecto para Claude
+# Mejórate — Guía para Claude
 
-PWA para personas con enfermedades neurodegenerativas (foco inicial: **Esclerosis Múltiple**, diseñada para escalar a **ELA**). Combina un registro diario de menos de 30 segundos con datos meteorológicos automáticos para generar **predicciones individuales y explicables** del día de mañana, y hace visible el **coste económico oculto** de la enfermedad.
+**Mejórate** es una PWA (app web instalable en el móvil) para personas con **Esclerosis Múltiple** (preparada para ampliarse a **ELA**). Ofrece:
 
-**Fuente de verdad funcional: @SPEC.md.** Si el código y la SPEC no coinciden, manda la SPEC. Cualquier cambio de contrato (esquema de BD, endpoints, features del modelo, ámbitos de consentimiento) se hace **primero en SPEC.md** y después en el código.
+1. un registro diario en menos de 30 segundos;
+2. una racha amable con una recompensa económica simulada;
+3. datos del tiempo automáticos;
+4. una agenda propia con lo que hay mañana, para reorganizarse;
+5. el coste económico oculto de la enfermedad;
+6. privacidad con consentimiento granular;
+7. el **riesgo de fatiga de mañana** con sus motivos: modelo base del equipo sobre una pulsera simulada, más una capa personal que cuenta en el historial de cada persona (SPEC §4).
 
-> Estado actual: fase de especificación. Todavía no hay código de la aplicación.
+**Fuente de verdad: @SPEC.md.** Si el código y la SPEC no coinciden, manda la SPEC. Cualquier cambio de contrato (tablas, endpoints, reglas de la racha, consentimientos) se escribe **primero en SPEC.md**.
+
+> Estado: MVP construido, predicción incluida. Se prueba en el móvil siguiendo el README.
 
 ---
 
-## 1. Stack tecnológico
+## 0. Contexto del equipo: cómo trabajar
+
+- Es un **MVP de hackathon** con **día y medio** de plazo, no un producto industrial. Se prioriza que funcione la demo de principio a fin. Si algo no cabe, se recorta según SPEC §11.
+- **La demo se hace en un móvil Android** (Chrome) con la app instalada como PWA. Todo se prueba también a tamaño de móvil.
+- **No hagas commits ni push.** El equipo los hace.
+- El equipo es **pequeño y con poca experiencia** en estas tecnologías. Por eso:
+  - Escribe **código simple y explícito**. Nada de abstracciones prematuras, metaprogramación ni patrones complejos.
+  - Haz **pasos pequeños** que se puedan probar: al terminar cada uno, indica qué comando ejecutar para verlo funcionar.
+  - Cuando introduzcas algo nuevo (un hook, una dependencia de FastAPI, una migración), **explícalo en 2–3 frases** en la conversación.
+  - Antes de añadir una librería que no esté en la tabla del §1, **pregunta**.
+  - Si hay una decisión de producto que no está en la SPEC, **pregunta antes de decidir**.
+- Las reglas de frontend están en el §4 (incluido el uso de `rem`). La identidad visual (colores y logo) está en SPEC §13.
+
+---
+
+## 1. Stack
 
 | Capa | Tecnología | Notas |
 |---|---|---|
-| Frontend | React 18 + TypeScript (strict) + Vite | SPA instalable |
-| PWA | `vite-plugin-pwa` (Workbox) | Funciona offline; el check-in se guarda en cola local |
-| Estado / datos | TanStack Query + Dexie (IndexedDB) | Dexie solo para la cola offline y la caché |
-| Estilos | Tailwind CSS con tokens propios en `tokens.css` | Prohibido usar colores o tamaños fuera de los tokens |
-| Tipografía | Atkinson Hyperlegible, alojada en el propio proyecto | Sin dependencia de CDN, para que funcione offline |
-| Gráficos | Recharts | Siempre acompañados de una tabla o un resumen en texto |
-| i18n | `i18next` | `es` por defecto; preparado para `ca`, `eu`, `gl` y `en` |
+| Frontend | React 18 + TypeScript + Vite | `strict: true` |
+| PWA | `vite-plugin-pwa` | Instalable; la app se abre sin conexión |
+| Datos en el cliente | TanStack Query | Cola offline del check-in en `localStorage` |
+| Rutas | React Router | |
+| Estilos | Tailwind CSS + `src/styles/tokens.css` | Colores y tamaños solo desde los tokens; tamaños en `rem` |
+| Tipografía | Atkinson Hyperlegible (archivos locales en `public/fonts`) | |
+| Textos | `react-i18next` con `src/locales/es.json` | Ningún texto escrito a mano en los componentes |
+| Gráficos | Recharts | Siempre acompañados de un texto o una tabla |
 | Backend | Python 3.12 + FastAPI + Pydantic v2 | Gestor de paquetes: `uv` |
-| ORM / BD | SQLModel (SQLAlchemy 2) + **SQLite** | Migraciones con Alembic |
-| Meteorología | Open-Meteo (forecast, archive y geocoding) mediante `httpx` | Sin clave de API; atribución CC BY 4.0 visible en la UI |
-| ML | scikit-learn (RandomForest + calibración) + **SHAP** (TreeExplainer) | pandas y numpy; modelos guardados con `joblib` |
-| Exportación | `reportlab` (PDF) + JSON + CSV | |
-| Autenticación | `argon2-cffi` + JWT (PyJWT) en cookie httpOnly | |
-| Tests | `pytest` (back) · Vitest + Testing Library + `jest-axe` (front) · Playwright (e2e) | |
-| Calidad | `ruff` (lint y formato) · ESLint + Prettier + `eslint-plugin-jsx-a11y` | |
-
-No añadas dependencias fuera de esta tabla sin justificarlo en el PR o en la conversación.
+| BD | SQLite + SQLModel | Sin Alembic en el MVP: `create_all` + script de *seed* |
+| Tiempo | Open-Meteo vía `httpx` | Sin clave de API |
+| Calendario | Agenda propia en la BD (tabla `events`) | Sin integraciones externas en el MVP; exportación `.ics` opcional (SPEC §5) |
+| Servir la app | FastAPI sirve el build del frontend (`frontend/dist`) | Un solo puerto (8000) para la demo en el móvil |
+| Auth | `argon2-cffi` + JWT (`PyJWT`) en cookie httpOnly | |
+| Tests | `pytest` (back) · Vitest + Testing Library (front) | |
+| Calidad | `ruff` (back) · ESLint + Prettier + `eslint-plugin-jsx-a11y` (front) | |
+| ML | Modelo `HRV_6h_XGBoost` del equipo (`model/`) con `scikit-learn`, `xgboost`, `joblib` y `numpy` | **Versiones fijadas** (`==`) en `pyproject.toml`: con otras el `.joblib` puede no cargar. No se reentrena. Sin LLM |
 
 ---
 
-## 2. Estructura de carpetas
+## 2. Estructura
 
 ```
 tomorrow-better/
-├── CLAUDE.md
-├── SPEC.md
-├── README.md
+├── CLAUDE.md · SPEC.md · README.md
 ├── frontend/
-│   ├── public/                  # iconos PWA, fuentes locales
-│   ├── src/
-│   │   ├── app/                 # router, providers, layout, service worker
-│   │   ├── components/ui/       # BigButton, ChoiceList, StepScreen, RiskCard… (accesibles)
-│   │   ├── features/
-│   │   │   ├── onboarding/      # alta, consentimiento por capas, localidad
-│   │   │   ├── checkin/         # registro diario (módulo 1)
-│   │   │   ├── progress/        # jardín / gamificación amable
-│   │   │   ├── prediction/      # "Mañana" + factores explicados (módulo 3)
-│   │   │   ├── insights/        # "Lo que he aprendido de ti"
-│   │   │   ├── costs/           # gastos, expedientes, coste oculto (módulo 4)
-│   │   │   └── privacy/         # consentimientos, exportación, borrado (módulo 5)
-│   │   ├── lib/                 # cliente API, cola offline, fechas, formato €
-│   │   ├── locales/es.json      # TODOS los textos de la UI
-│   │   └── styles/tokens.css    # colores, tamaños, espaciados (única fuente)
-│   ├── tests/
-│   └── vite.config.ts
+│   ├── public/                 # icons/ (logo.svg, logo-maskable.svg, PNG), fonts/
+│   └── src/
+│       ├── app/                # router, layout, providers
+│       ├── components/ui/      # BigButton, ChoiceList, StepScreen, ConfirmScreen…
+│       ├── features/
+│       │   ├── onboarding/     # alta, consentimientos, municipio
+│       │   ├── checkin/        # registro diario
+│       │   ├── streak/         # racha y hucha
+│       │   ├── tomorrow/       # pantalla «Mañana»: riesgo de fatiga + tiempo + agenda
+│       │   ├── wearable/       # Ajustes → Mi pulsera (simulada)
+│       │   ├── calendar/       # agenda: crear/mover/cancelar actividades
+│       │   ├── costs/          # gastos, ayudas, coste oculto
+│       │   └── privacy/        # consentimientos, exportar, borrar cuenta
+│       ├── lib/                # api.ts, offlineQueue.ts, dates.ts, money.ts
+│       ├── locales/es.json
+│       └── styles/tokens.css
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
-│   │   ├── core/                # config, db, seguridad, dependencias de consentimiento
-│   │   ├── models/              # tablas SQLModel
-│   │   ├── schemas/             # DTOs Pydantic (request / response)
-│   │   ├── api/v1/              # routers: auth, checkins, weather, predictions, costs, consents, exports
-│   │   ├── services/            # weather, burden, gamification, costs, exports, anonymizer
-│   │   └── ml/                  # features.py, labels.py, train.py, predict.py, explain.py, insights.py, registry.py
-│   ├── synthetic/               # profiles.py, weather_source.py, generator.py, load_db.py
-│   ├── alembic/
+│   │   ├── config.py · db.py · security.py · consent.py
+│   │   ├── models/             # tablas SQLModel
+│   │   ├── schemas/            # modelos Pydantic de entrada/salida
+│   │   ├── routers/            # auth, checkins, streak, weather, prediction, events, costs, me
+│   │   ├── services/           # streak.py, weather.py, costs.py, calendar.py, prediction.py, wearable.py
+│   │   └── ml/                 # hrv_model.py: carga el modelo base de model/
+│   ├── scripts/seed_demo.py
 │   ├── tests/
 │   └── pyproject.toml
-├── data/                        # .gitignore: app.db, models/, synthetic/, weather_cache/
-└── scripts/                     # utilidades de desarrollo y demo
+├── model/                      # modelo base HRV_6h_XGBoost, demo_wearable.csv, build_features.py (ver su README)
+├── Dataset.zip                 # dataset de investigación (2,9 GB), en .gitignore; solo para regenerar model/demo_wearable.csv
+└── data/                       # en .gitignore: app.db
 ```
 
 ---
 
-## 3. Comandos (previstos)
+## 3. Comandos
 
 ```bash
 # Backend
-cd backend && uv sync
-uv run alembic upgrade head
+cd backend
+uv sync
+uv run python -m scripts.seed_demo          # crea la BD y el usuario demo
 uv run uvicorn app.main:app --reload --port 8000
 uv run pytest
-uv run ruff check . && uv run ruff format --check .
-
-# Datos sintéticos + modelo global
-uv run python -m synthetic.generator --patients 200 --days 365 --seed 42
-uv run python -m synthetic.load_db --demo-user demo@manana.local --profile heat_sensitive
-uv run python -m app.ml.train --scope global
+uv run ruff check . ; uv run ruff format .
 
 # Frontend
-cd frontend && npm install
-npm run dev            # proxy /api -> localhost:8000
+cd frontend
+npm install
+npm run dev        # http://localhost:5173, proxy /api -> :8000
 npm run test
 npm run lint
-npx playwright test
+npm run build      # genera frontend/dist, que sirve FastAPI en :8000
+
+# Demo en el móvil (ver README)
+cloudflared tunnel --url http://localhost:8000
 ```
+
+Variables de entorno en `backend/.env` (nunca se sube a git; hay un `.env.example`): `JWT_SECRET`, `COOKIE_SECURE=true|false` (`false` solo para probar por Wi-Fi con `http://`), `DEMO_WEATHER=true|false` (si es `true`, el usuario demo ve un tiempo fijo con una subida de 8 °C mañana, para que la demo no dependa de Open-Meteo) y, opcional, `FRONTEND_DIST` (por defecto `../frontend/dist`).
+
+**Servir la SPA desde FastAPI**: las rutas `/api/v1/*` van primero. Después se montan los archivos estáticos de `frontend/dist`, y cualquier otra ruta GET devuelve `index.html`, para que funcione recargar en rutas como `/manana`. `sw.js` y `manifest.webmanifest` se sirven con su `Content-Type` correcto y sin caché agresiva.
 
 ---
 
-## 4. Reglas de accesibilidad UI/UX (obligatorias, sin excepciones)
+## 4. Accesibilidad (obligatoria)
 
-Los usuarios pueden tener **temblor, espasticidad, fatiga cognitiva, visión borrosa, nistagmo o neuritis óptica**. Cada pantalla tiene que poder usarse con un solo dedo poco preciso y con poca energía.
+Los usuarios pueden tener temblor, fatiga, visión borrosa o niebla mental. Cada pantalla tiene que poder usarse **con un dedo poco preciso y con poca energía**.
 
-1. **Objetivos táctiles de 56×56 px como mínimo** (CSS px) y **16 px de separación como mínimo** entre controles interactivos. Las acciones principales ocupan todo el ancho y se colocan en la zona del pulgar, en la parte inferior.
-2. **Cero sliders.** Tampoco se permiten *drag & drop*, gestos que solo funcionen deslizando, pulsación larga, doble toque, pellizco ni controles giratorios. Todas las entradas son **botones grandes de opción discreta** (máximo 5 opciones por pregunta, en lista vertical).
-3. **Contraste AAA**: texto normal ≥ 7:1; texto grande y bordes de controles ≥ 4,5:1. Las parejas de colores válidas están definidas en `tokens.css`; no se inventan colores nuevos.
-4. **El color nunca es el único canal.** Cada estado (seleccionado, riesgo, error) lleva también texto, icono y forma o borde. No se usa la semántica rojo/verde; el riesgo se expresa con palabras.
-5. **Tipografía**: base de 18 px, nunca menos de 16 px, interlineado de 1,5 y Atkinson Hyperlegible. La interfaz debe seguir funcionando al 200 % de zoom y con el tamaño de letra grande del sistema.
-6. **Una pregunta por pantalla** en el check-in, con un indicador de progreso en texto («Pregunta 2 de 6»). El botón «Atrás» está siempre visible.
-7. **Protección frente al temblor**: se ignoran los toques durante 300 ms después de cada cambio de pantalla y se filtran los toques repetidos sobre el mismo control. El avance automático tras elegir una opción es configurable, y antes de guardar se muestra un resumen editable.
-8. **Sin límites de tiempo.** No hay temporizadores, el contenido no avanza solo sin acción del usuario y no hay toasts que desaparezcan con información crítica. «Deshacer» está disponible al menos 10 s y también desde el historial.
-9. **Lenguaje claro** (lectura fácil): frases cortas, sin tecnicismos ni jerga estadística. Para la probabilidad se usan palabras («baja / media / alta»), no decimales.
-10. **Lector de pantalla**: HTML semántico, `aria-label` en todos los iconos, foco visible de al menos 3 px, orden de foco lógico y `lang="es"`. Cada gráfico tiene una alternativa en texto o tabla.
-11. Se respetan `prefers-reduced-motion` y `prefers-color-scheme`, y existe un modo de alto contraste propio en Ajustes.
-12. Las **acciones destructivas** (borrar un registro, revocar un consentimiento, borrar la cuenta) se confirman en una pantalla aparte con botones de igual tamaño y texto explícito.
-13. Los **textos nunca se escriben a mano en los componentes**: todos viven en `locales/es.json`.
+0. **Unidades en `rem`, nunca en `px`**, para tamaños de letra, alturas de controles y espaciados. Así la interfaz crece cuando el usuario sube el tamaño de letra del sistema. El modo «letra grande» de Ajustes solo cambia el `font-size` de `<html>` (p. ej. `125%`). No se fija nunca el `font-size` de `<html>` en `px`. Se admite `px` solo en bordes (`1px`–`3px`) y en el contorno del foco. Las equivalencias de esta sección suponen 1 rem = 16 px.
+1. **Objetivos táctiles de `3.5rem` × `3.5rem` (56 px) como mínimo** y **`1rem` (16 px) de separación** entre controles. La acción principal ocupa todo el ancho y está abajo, en la zona del pulgar.
+2. **Prohibido**: sliders, *drag & drop*, gestos de deslizar, pulsación larga, doble toque, pellizco y *pickers* de rueda. Las entradas se hacen con **botones grandes de opción**, como máximo 5 por pregunta y en lista vertical.
+3. **Contraste ≥ 7:1** en el texto normal y ≥ 4,5:1 en el texto grande y los bordes. Solo se usan los colores de `tokens.css`.
+4. **El color nunca es el único canal**: cada estado lleva también texto e icono. El riesgo se dice con palabras.
+5. Texto base de **`1.125rem` (18 px)**, nunca menos de `1rem`, interlineado de 1,5 y Atkinson Hyperlegible. La interfaz funciona al 200 % de zoom y con la letra del sistema al máximo.
+6. **Check-in con una pregunta por pantalla**, progreso en texto («Pregunta 2 de 6») y botón «Atrás» siempre visible.
+7. **Protección frente al temblor**: se ignoran los toques durante 300 ms después de cada cambio de pantalla y se filtran los toques dobles sobre el mismo control.
+8. **Sin límites de tiempo** y sin toasts que desaparezcan con información importante.
+9. **Lenguaje claro**: frases cortas y sin tecnicismos.
+10. **HTML semántico**, `aria-label` en los iconos, foco visible de 3 px y `lang="es"`.
+11. Las **acciones destructivas** (borrar, cancelar un evento, revocar un consentimiento) se confirman en una pantalla aparte con dos botones del mismo tamaño y texto explícito.
 
-Verificación: `jest-axe` en cada componente de `components/ui/`, un test e2e del check-in (≤ 8 toques y < 30 s) y Lighthouse Accessibility ≥ 95.
+## 5. Tono
 
-## 5. Tono y gamificación amable
+- Amable y sin culpa. La racha **nunca se pierde por un día malo**: el registro de 1 toque «Hoy no tengo fuerzas» cuenta igual, y hay días de margen (SPEC §2).
+- Nunca aparece el texto «has perdido tu racha». Si se baja de nivel, se dice en positivo y sin rojo.
+- **No es un producto sanitario.** No se dan consejos médicos ni sobre medicación.
+- La predicción usa lenguaje **asociativo**: «En tus datos, las subidas fuertes de temperatura suelen ir seguidas de más fatiga». Nunca causal.
 
-- **Nunca punitiva.** No hay rachas que se pierdan, ni contadores en rojo, ni mensajes de culpa. Se cuentan los días registrados en total o en el mes, no los consecutivos.
-- La metáfora del **jardín** solo crece: una planta nunca se marchita. Existe un registro mínimo de 1 toque («Hoy no tengo fuerzas») que cuenta igual.
-- Como máximo un recordatorio al día, a la hora que elija el usuario, y se puede desactivar.
-- Las predicciones usan **lenguaje asociativo, no causal**: «En tus datos, los días de calor suelen ir seguidos de más fatiga», nunca «El calor te causa fatiga».
-- **No es un producto sanitario ni da diagnósticos.** No se dan recomendaciones clínicas ni sobre medicación. Las sugerencias solo hablan de factores modificables (descanso, planificar actividad, evitar el calor) y siempre de forma opcional.
+## 6. Privacidad (versión MVP)
 
-## 6. Reglas de ML
+- Los datos de salud son sensibles: se pide **lo mínimo**.
+- **Cada endpoint comprueba en el servidor el consentimiento** que necesita (`Depends(require_consent("scope"))`). Que la UI oculte un botón no basta.
+- **Nunca** se escriben en los logs datos de salud, importes, títulos de eventos del calendario, emails ni tokens.
+- A Open-Meteo solo se envían **coordenadas redondeadas a 2 decimales**.
+- Los títulos de los eventos de la agenda pueden revelar datos de salud («Neurólogo»): se tratan como datos de salud (no aparecen en logs y se borran con la cuenta).
+- Las lecturas de la pulsera (`wearable_windows`) y las estimaciones de fatiga son datos de salud: no van a logs y se borran al revocar `wearable` o al borrar la cuenta. `Dataset.zip` (datos de investigación) **nunca** se sube a git.
+- El programa de recompensa **no comparte datos de salud**: solo el número de días registrados (SPEC §2.4).
 
-- **Sin fuga temporal**: las features del día *t+1* usan datos hasta *t* más la **previsión** meteorológica para *t+1*. En entrenamiento se usa la observación de *t+1* como sustituto de la previsión y queda documentado.
-- La validación siempre es temporal (`TimeSeriesSplit`) para los modelos personales y **por paciente** (`GroupKFold`) para el global. No se hace *shuffle* aleatorio.
-- Toda predicción mostrada lleva sus **3 factores principales según SHAP**, la **confianza** (en función de los días de datos) y si viene del modelo global o del personal.
-- El modelo global se entrena **solo con datos sintéticos** en el MVP, y la UI lo indica. Los datos sintéticos (`source='synthetic'`) nunca se mezclan con datos reales en el entrenamiento personal.
-- Las features y sus frases en lenguaje natural se versionan (`FEATURE_SET_VERSION`) junto con el modelo.
+## 7. Convenciones de código
 
-## 7. Privacidad y seguridad
+- **Código, identificadores, comentarios y commits en inglés.** La UI, la SPEC y la documentación de producto van en español.
+- Dinero: **enteros en céntimos** (`amount_cents`); en el frontend se formatea con `Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'})`. Prohibido usar `float` para dinero.
+- Fechas: los días del usuario en formato `YYYY-MM-DD` en su zona horaria (`Europe/Madrid` por defecto). Los timestamps en UTC ISO 8601.
+- API bajo `/api/v1`, JSON en `snake_case`, errores con la forma `{"detail": ...}`.
+- Python: type hints en todas las funciones. La lógica de negocio va en `services/` como **funciones puras** con tests; los routers solo validan y llaman.
+- TypeScript: sin `any`.
 
-- Los datos de salud son categoría especial (art. 9 RGPD): **minimización por defecto**.
-- **Cada endpoint que use datos comprueba en el servidor el consentimiento correspondiente** (dependencia FastAPI `require_consent(scope)`). Que la UI oculte un botón no es suficiente.
-- **Nunca** se escriben en los logs datos de salud, importes, notas libres ni el email. Los logs solo llevan IDs y códigos de evento.
-- A Open-Meteo solo se envían **coordenadas redondeadas a 2 decimales**, sin ningún identificador del usuario. El tiempo se cachea por ubicación, no por usuario.
-- No hay analítica de terceros, píxeles ni CDNs en tiempo de ejecución.
-- Exportaciones, enlaces compartidos y cambios de consentimiento se registran en `audit_log`.
-- El borrado de cuenta es real (`ON DELETE CASCADE` + borrado de los modelos personales en disco).
+## 8. Definición de «hecho»
 
-## 8. Convenciones de código
-
-- **Código, identificadores, commits y comentarios en inglés.** La UI, la documentación de producto y la SPEC van en español.
-- Dinero: **enteros en céntimos** (`amount_cents`) y formato `Intl.NumberFormat('es-ES', {style:'currency', currency:'EUR'})`.
-- Fechas: el check-in usa la **fecha local** `YYYY-MM-DD` según la zona horaria del usuario. Los timestamps se guardan en UTC ISO 8601.
-- La API vive bajo `/api/v1`, en JSON y `snake_case`, con errores `{"detail": ...}`. Los tipos TS del cliente se generan desde OpenAPI (`openapi-typescript`).
-- Python: type hints obligatorios y funciones puras en `ml/` y `services/`, sin acceso a FastAPI.
-- TypeScript: `strict`, sin `any`. Cada componente de `components/ui/` tiene su test de accesibilidad.
-
-## 9. Definición de «hecho»
-
-Un cambio está terminado cuando:
-1. cumple su criterio de aceptación en SPEC.md;
-2. los tests pasan (`pytest`, `vitest`) y lint está limpio;
-3. no rompe ninguna regla de la §4;
-4. no añade textos fuera de `locales/`;
-5. si toca datos personales, comprueba el consentimiento y no los escribe en logs.
+1. Cumple el criterio de aceptación de la SPEC.
+2. `pytest` y `vitest` pasan y el lint está limpio.
+3. Respeta el §4 (accesibilidad) y los textos están en `es.json`.
+4. Si toca datos personales, comprueba el consentimiento y no los escribe en logs.
+5. Se puede enseñar en la demo, en el móvil Android, con el usuario de `seed_demo`.

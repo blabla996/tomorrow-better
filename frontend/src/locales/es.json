@@ -1,0 +1,646 @@
+{
+  "app": {
+    "name": "Mejórate"
+  },
+  "common": {
+    "back": "Atrás",
+    "loading": "Cargando…",
+    "retry": "Intentar de nuevo",
+    "continue": "Continuar",
+    "change": "Cambiar",
+    "home": "Inicio",
+    "notMedical": "Mejórate es una herramienta para conocerte mejor. No es un producto sanitario, no hace diagnósticos y no sustituye a tu neurólogo o neuróloga."
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "skip": "Saltar al contenido",
+    "home": "Inicio",
+    "tomorrow": "Mañana",
+    "agenda": "Agenda",
+    "costs": "Gastos",
+    "settings": "Ajustes"
+  },
+  "errors": {
+    "offlineTitle": "No hay conexión",
+    "offlineText": "No podemos conectar con Mejórate ahora mismo. Comprueba tu conexión e inténtalo de nuevo.",
+    "generic": "Algo no ha ido bien. Inténtalo de nuevo."
+  },
+  "welcome": {
+    "tagline": "Tu día a día con la EM, más fácil de entender.",
+    "point1": "Cuenta cómo estás fácilmente.",
+    "point2": "Mira qué tiempo y qué planes tienes mañana.",
+    "point3": "Lleva la cuenta de tus gastos y tus ayudas.",
+    "create": "Crear mi cuenta",
+    "login": "Ya tengo cuenta",
+    "demo": "Probar con la cuenta de demostración",
+    "demoError": "La cuenta de demostración no está preparada. Pide que ejecuten el script de demo.",
+    "about": "Mejórate es una herramienta para conocerte mejor."
+  },
+  "auth": {
+    "loginTitle": "Entrar",
+    "registerTitle": "Crear mi cuenta",
+    "loginButton": "Entrar",
+    "registerButton": "Crear mi cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHelp": "Al menos 8 caracteres.",
+    "showPassword": "Mostrar la contraseña",
+    "errors": {
+      "shortPassword": "La contraseña necesita al menos 8 caracteres.",
+      "network": "No hay conexión. Inténtalo cuando vuelva.",
+      "emailTaken": "Ya hay una cuenta con este correo. Prueba a entrar.",
+      "invalid": "El correo o la contraseña no coinciden.",
+      "generic": "Revisa el correo y la contraseña."
+    }
+  },
+  "onboarding": {
+    "consentProgress": "Permiso {{n}} de {{total}}",
+    "essentialNeededTitle": "Necesitamos este permiso",
+    "essentialNeededText": "Sin guardar tus registros no podemos ofrecerte la app. Puedes revisarlo otra vez o salir.",
+    "reviewAgain": "Volver a leerlo",
+    "leave": "Salir",
+    "conditionTitle": "¿Qué diagnóstico tienes?",
+    "locationTitle": "¿Dónde vives?",
+    "locationText": "Escribe tu municipio. Solo lo usamos para saber qué tiempo hace. No usamos el GPS.",
+    "locationLater": "Ahora no, más tarde"
+  },
+  "consent": {
+    "yes": "Sí, acepto",
+    "no": "No, gracias",
+    "moreInfo": "Más información",
+    "essential": {
+      "title": "Guardar tus registros",
+      "short": "Guardamos tus registros diarios, tu agenda y tus gastos para que puedas verlos.",
+      "long": "Tus datos de salud se guardan en nuestro servidor y solo tú puedes verlos. No los vendemos ni los compartimos. Puedes descargarlos o borrar tu cuenta cuando quieras desde Ajustes.",
+      "revokeEffect": ""
+    },
+    "weather_location": {
+      "title": "El tiempo de tu municipio",
+      "short": "Guardamos tu municipio para enseñarte el tiempo de mañana.",
+      "long": "Solo guardamos el municipio, no tu dirección. Al servicio del tiempo (Open-Meteo) le enviamos una ubicación aproximada (unos 1 km), sin ningún dato tuyo.",
+      "revokeEffect": "Borraremos tu municipio y dejarás de ver el tiempo de mañana."
+    },
+    "wearable": {
+      "title": "Datos de tu pulsera",
+      "short": "Si conectas una pulsera, usamos tu pulso y tu movimiento para estimar tu fatiga.",
+      "long": "Usamos las últimas 6 horas de pulso, variabilidad del pulso y movimiento para estimar cuánta fatiga tienes. Estos datos se guardan en nuestro servidor, no se envían a nadie y solo tú los ves. En esta versión la pulsera es simulada: usa datos reales y anónimos de una persona con EM que participó en un estudio de investigación.",
+      "revokeEffect": "Desconectaremos la pulsera y borraremos todas sus lecturas."
+    },
+    "reward_program": {
+      "title": "Ayuda por constancia",
+      "short": "Ganas dinero por cada día que registras: de 1 € a 3 € al día. Ahora es una simulación.",
+      "long": "La ayuda la abonaría la Administración a las personas con EM. Solo se comparte cuántos días has registrado, nunca cómo te encuentras. En esta versión el dinero es simulado: no se hace ningún pago.",
+      "revokeEffect": "Dejarás de sumar dinero a tu hucha. Lo que ya tienes se guarda."
+    },
+    "research_anonymized": {
+      "title": "Ayudar a la investigación",
+      "short": "Donar tus datos sin tu nombre para investigar la EM.",
+      "long": "Si aceptas, en el futuro tus datos se podrán usar sin tu nombre, correo ni municipio, y con las fechas cambiadas, para investigar. En esta versión solo guardamos tu decisión.",
+      "revokeEffect": "Tus datos no se incluirán en futuros estudios."
+    }
+  },
+  "condition": {
+    "MS": "Esclerosis múltiple",
+    "ALS": "ELA",
+    "OTHER": "Otra"
+  },
+  "location": {
+    "searchLabel": "Tu municipio",
+    "search": "Buscar",
+    "none": "No hemos encontrado ese municipio. Prueba a escribirlo de otra forma.",
+    "results": "Resultados",
+    "error": "No hemos podido buscar ahora. Inténtalo de nuevo.",
+    "current": "Ahora: {{name}}. Puedes buscar otro."
+  },
+  "checkin": {
+    "startTitle": "¿Cómo ha ido hoy?",
+    "startText": "Elige una opción.",
+    "alreadyToday": "Hoy ya lo registraste. Puedes cambiarlo.",
+    "same": "Igual que ayer",
+    "sameHint": "Copia tu último registro y lo revisas",
+    "minimal": "Hoy no tengo fuerzas",
+    "minimalHint": "Se guarda con un solo toque y cuenta igual",
+    "begin": "Empezar",
+    "noPrevious": "No hay registros de los últimos 3 días para copiar. Pulsa «Empezar».",
+    "progress": "Pregunta {{n}} de {{total}}",
+    "unanswered": "Sin responder",
+    "q": {
+      "overall": {
+        "title": "¿Cómo te has encontrado hoy?",
+        "short": "Estado general",
+        "options": {
+          "1": "Muy mal",
+          "2": "Mal",
+          "3": "Regular",
+          "4": "Bien",
+          "5": "Muy bien"
+        }
+      },
+      "fatigue": {
+        "title": "¿Cuánta fatiga has tenido?",
+        "short": "Fatiga",
+        "options": {
+          "0": "Nada",
+          "1": "Poca",
+          "2": "Moderada",
+          "3": "Mucha",
+          "4": "Agotador"
+        }
+      },
+      "sleep_quality": {
+        "title": "¿Cómo dormiste anoche?",
+        "short": "Sueño",
+        "options": {
+          "1": "Mal",
+          "2": "Regular",
+          "3": "Bien"
+        }
+      },
+      "stress": {
+        "title": "¿Cuánto estrés has tenido hoy?",
+        "short": "Estrés",
+        "options": {
+          "1": "Bajo",
+          "2": "Medio",
+          "3": "Alto"
+        }
+      },
+      "activity": {
+        "title": "¿Cuánta actividad física has hecho?",
+        "short": "Actividad física",
+        "options": {
+          "0": "Nada",
+          "1": "Ligera (paseo corto)",
+          "2": "Moderada",
+          "3": "Intensa"
+        }
+      },
+      "symptoms": {
+        "title": "¿Algún síntoma destacado?",
+        "help": "Puedes elegir varios.",
+        "short": "Síntomas",
+        "none": "Ninguno destacado",
+        "noneShort": "Ninguno",
+        "continue_one": "Continuar con {{count}} síntoma",
+        "continue_other": "Continuar con {{count}} síntomas",
+        "more_one": "Ver {{count}} síntoma más",
+        "more_other": "Ver {{count}} síntomas más"
+      }
+    },
+    "summaryTitle": "Revisa y guarda",
+    "summarySame": "Hemos copiado tu último registro. Cambia lo que haga falta.",
+    "summaryHelp": "Pulsa una fila para cambiarla.",
+    "save": "Guardar",
+    "thanks": {
+      "1": "Gracias por cuidarte hoy.",
+      "2": "Hecho. Cada registro te ayuda a entenderte mejor.",
+      "3": "Guardado. Gracias por dedicarte este momento."
+    },
+    "thanks_hard": "Registrar un día difícil también cuenta. Gracias.",
+    "reward": "+{{amount}} en tu hucha",
+    "offlineTitle": "Guardado en tu móvil",
+    "offlineSaved": "Guardado en tu móvil. Se enviará cuando haya conexión.",
+    "seeTomorrow": "Ver qué hay mañana"
+  },
+  "symptom": {
+    "tingling": "Hormigueo o adormecimiento",
+    "vision": "Problemas de visión",
+    "balance": "Mareo o equilibrio",
+    "weakness": "Debilidad en brazos o piernas",
+    "spasticity": "Rigidez o espasmos",
+    "pain": "Dolor",
+    "bladder": "Urgencia urinaria",
+    "cognitive": "Niebla mental o memoria",
+    "mood": "Ánimo bajo",
+    "fever": "Fiebre o infección"
+  },
+  "streak": {
+    "title": "Tu racha",
+    "levelName": "Nivel {{level}}",
+    "perDay": "{{amount}} al día",
+    "days_one": "{{count}} día en tu racha",
+    "days_other": "{{count}} días en tu racha",
+    "maxLevel": "Estás en el nivel más alto.",
+    "levelsTitle": "Los niveles",
+    "levelYear": "Año {{year}} de racha",
+    "levelYearFrom": "Desde el año {{year}} de racha",
+    "current": "Estás aquí",
+    "toNext_one": "Te falta {{count}} día para el nivel {{next}}.",
+    "toNext_other": "Te faltan {{count}} días para el nivel {{next}}.",
+    "seeLevels": "Ver los niveles",
+    "levelsIntro": "Cada año de racha subes un nivel y ganas 1 € más al día, hasta 10 € al día."
+  },
+  "home": {
+    "hello": "Hola",
+    "helloName": "Hola, {{name}}",
+    "checkin": "¿Cómo ha ido hoy?",
+    "editToday": "Cambiar el registro de hoy",
+    "doneToday": "Hoy ya está registrado. ¡Bien hecho!",
+    "pending_one": "Tienes {{count}} registro guardado en el móvil. Se enviará cuando haya conexión.",
+    "pending_other": "Tienes {{count}} registros guardados en el móvil. Se enviarán cuando haya conexión.",
+    "openPiggy": "Ver mi hucha",
+    "tomorrowCard": "Mañana",
+    "tomorrowEvents_zero": "No tienes actividades apuntadas.",
+    "tomorrowEvents_one": "Tienes {{count}} actividad apuntada.",
+    "tomorrowEvents_other": "Tienes {{count}} actividades apuntadas.",
+    "seeTomorrow": "Ver mañana"
+  },
+  "piggy": {
+    "title": "Mi hucha",
+    "howTitle": "Cómo funciona",
+    "how1": "Cada día que registras suma: 1 € al día el primer año de racha, 2 € el segundo, y así hasta 10 € al día.",
+    "how3": "Si pasas 7 días seguidos sin registrar, bajas un nivel.",
+    "disabledTitle": "La ayuda no está activada",
+    "enable": "Activar la ayuda por constancia",
+    "thisMonth": "Este mes",
+    "total": "Total acumulado",
+    "byMonth": "Por meses",
+    "empty": "Todavía no hay nada. Registra hoy para empezar.",
+    "monthLine_one": "{{count}} día · {{amount}} · Ver justificante",
+    "monthLine_other": "{{count}} días · {{amount}} · Ver justificante"
+  },
+  "statement": {
+    "title": "Justificante del mes",
+    "print": "Imprimir o guardar en PDF",
+    "program": "Ayuda por constancia en el registro diario",
+    "simulated": "Documento de simulación. No tiene validez administrativa.",
+    "month": "Mes",
+    "beneficiary": "Código de la persona",
+    "days": "Días registrados",
+    "amount": "Importe",
+    "daysAt_one": "{{count}} día",
+    "daysAt_other": "{{count}} días",
+    "issued": "Fecha",
+    "noHealthData": "Este justificante no incluye ningún dato de salud."
+  },
+  "weather": {
+    "title": "El tiempo",
+    "maxMin": "{{max}} °C / {{min}} °C",
+    "feelsLike": "Sensación térmica",
+    "humidity": "Humedad",
+    "pressure": "Presión",
+    "alertsLabel": "Cambios de tiempo",
+    "alert": {
+      "temp_up": "Mañana subirá la temperatura {{value}} °C respecto a hoy.",
+      "temp_down": "Mañana bajará la temperatura {{value}} °C respecto a hoy.",
+      "pressure_drop": "Mañana bajará la presión atmosférica ({{value}} hPa).",
+      "heat": "Mañana hará calor: hasta {{value}} °C."
+    },
+    "noConsent": "Para ver el tiempo, activa el permiso «El tiempo de tu municipio».",
+    "enable": "Ir a privacidad",
+    "noLocation": "Todavía no has elegido tu municipio.",
+    "chooseMunicipality": "Elegir mi municipio",
+    "unavailable": "Sin datos del tiempo ahora mismo.",
+    "stale": "No hemos podido actualizar el tiempo. Estos son los últimos datos.",
+    "attribution": "Datos meteorológicos: Open-Meteo.com",
+    "demoSource": "Datos del tiempo de demostración."
+  },
+  "tomorrow": {
+    "title": "Mañana",
+    "addActivity": "Añadir actividad para mañana",
+    "reorganize": "Mañana hay un cambio fuerte de tiempo. Si lo necesitas, puedes mover o cancelar alguna actividad.",
+    "agendaTitle": "Tu agenda de mañana",
+    "noEvents": "No tienes nada apuntado para mañana.",
+    "tapToChange": "Pulsa una actividad para moverla o cancelarla.",
+    "predictionTitle": "Tu estimación para mañana",
+    "predictionSoon": "No hemos podido calcular la estimación ahora mismo."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "subtitle": "Esta semana",
+    "add": "Añadir actividad",
+    "today": "Hoy, {{date}}",
+    "tomorrow": "Mañana, {{date}}",
+    "todayShort": "Hoy",
+    "tomorrowShort": "Mañana",
+    "nothing": "Nada apuntado.",
+    "allDay": "Todo el día",
+    "timeWithDuration": "{{time}} · {{duration}}",
+    "cancelled": "Cancelada",
+    "notFound": "No lo encontramos",
+    "notFoundText": "Puede que se haya borrado."
+  },
+  "eventType": {
+    "class": "Clase",
+    "meetup": "Quedada",
+    "medical": "Cita médica",
+    "therapy": "Terapia",
+    "other": "Otra"
+  },
+  "eventForm": {
+    "titleQuestion": "¿Qué actividad es?",
+    "titleLabel": "Nombre",
+    "typeQuestion": "¿De qué tipo es?",
+    "typeLabel": "Tipo",
+    "dayQuestion": "¿Qué día?",
+    "dayLabel": "Día",
+    "periodQuestion": "¿A qué hora, más o menos?",
+    "period": {
+      "morning": "Por la mañana (6:00 a 13:30)",
+      "afternoon": "Por la tarde (14:00 a 19:30)",
+      "evening": "Por la noche (20:00 a 23:30)",
+      "allDay": "Todo el día"
+    },
+    "hourQuestion": "¿A qué hora empieza?",
+    "timeLabel": "Hora",
+    "durationQuestion": "¿Cuánto dura?",
+    "duration": {
+      "15": "15 minutos",
+      "30": "30 minutos",
+      "45": "45 minutos",
+      "60": "1 hora",
+      "90": "1 hora y media",
+      "120": "2 horas",
+      "180": "3 horas",
+      "240": "4 horas"
+    },
+    "summaryTitle": "Revisa y guarda",
+    "save": "Guardar actividad"
+  },
+  "eventDetail": {
+    "move": "Mover a otro día",
+    "moveQuestion": "¿A qué día la mueves?",
+    "moveHelp": "Se mantiene la misma hora.",
+    "confirmMoveTitle": "¿Mover la actividad?",
+    "confirmMoveText": "«{{title}}» pasará al {{date}}.",
+    "confirmMoveYes": "Sí, mover",
+    "confirmMoveNo": "No, dejarla",
+    "moved": "Movida al {{date}}.",
+    "cancel": "Cancelar actividad",
+    "confirmCancelTitle": "¿Cancelar la actividad?",
+    "confirmCancelText": "«{{title}}» quedará cancelada. Podrás recuperarla después.",
+    "confirmCancelYes": "Sí, cancelar",
+    "confirmCancelNo": "No, mantener",
+    "cancelled": "Actividad cancelada. Puedes recuperarla cuando quieras.",
+    "isCancelled": "Esta actividad está cancelada.",
+    "recover": "Recuperar actividad",
+    "recovered": "Actividad recuperada.",
+    "addToPhone": "Añadir al calendario del móvil",
+    "delete": "Borrar del todo",
+    "confirmDeleteTitle": "¿Borrar la actividad?",
+    "confirmDeleteText": "«{{title}}» se borrará y no se podrá recuperar.",
+    "confirmDeleteYes": "Sí, borrar",
+    "confirmDeleteNo": "No, mantener"
+  },
+  "costs": {
+    "title": "Gastos y ayudas",
+    "addExpense": "Añadir gasto",
+    "addAid": "Añadir ayuda solicitada",
+    "headlineLabel": "Lo que has adelantado",
+    "headline": "Has adelantado {{amount}} mientras esperabas tu ayuda de {{aid}} ({{days}} días).",
+    "totalLabel": "Gastos de los últimos 12 meses",
+    "period": "Del {{from}} al {{to}}",
+    "byMonth": "Gastos por mes",
+    "showTable": "Ver los datos en una tabla",
+    "month": "Mes",
+    "amount": "Importe",
+    "byCategory": "Por tipo de gasto",
+    "aids": "Ayudas solicitadas",
+    "noAids": "Todavía no has añadido ninguna ayuda.",
+    "waitDays_one": "{{count}} día de espera",
+    "waitDays_other": "{{count}} días de espera",
+    "recent": "Últimos gastos",
+    "noExpenses": "Todavía no has añadido ningún gasto."
+  },
+  "category": {
+    "physiotherapy": "Fisioterapia",
+    "speech_therapy": "Logopedia",
+    "psychology": "Psicología",
+    "transport": "Desplazamientos",
+    "home_adaptation": "Adaptación del hogar",
+    "assistive_products": "Productos de apoyo",
+    "medication_uncovered": "Medicación no financiada",
+    "professional_care": "Cuidados profesionales",
+    "other": "Otros"
+  },
+  "aidType": {
+    "disability_certificate": "Grado de discapacidad",
+    "dependency": "Dependencia",
+    "regional_aid": "Ayuda autonómica",
+    "municipal_aid": "Ayuda municipal",
+    "work_incapacity": "Incapacidad laboral",
+    "other": "Otra ayuda"
+  },
+  "aidStatus": {
+    "submitted": "Solicitada",
+    "in_review": "En trámite",
+    "granted": "Concedida",
+    "denied": "Denegada"
+  },
+  "amountPeriod": {
+    "one_off": "Un solo pago",
+    "monthly": "Cada mes",
+    "yearly": "Cada año"
+  },
+  "expenseForm": {
+    "amountQuestion": "¿Cuánto has pagado?",
+    "amountLabel": "Importe",
+    "categoryQuestion": "¿En qué?",
+    "categoryLabel": "Tipo de gasto",
+    "moreCategories": "Ver más tipos",
+    "dateQuestion": "¿Cuándo?",
+    "dateLabel": "Fecha",
+    "yesterday": "Ayer",
+    "otherDate": "Otra fecha",
+    "aidQuestion": "¿Tiene que ver con una ayuda que esperas?",
+    "aidHelp": "Así sabremos cuánto adelantas mientras esperas.",
+    "aidLabel": "Ayuda relacionada",
+    "noAid": "Ninguna",
+    "summaryTitle": "Revisa y guarda",
+    "save": "Guardar gasto"
+  },
+  "expenseDetail": {
+    "description": "Nota",
+    "delete": "Borrar este gasto",
+    "confirmTitle": "¿Borrar el gasto?",
+    "confirmText": "El gasto de {{amount}} se borrará.",
+    "confirmYes": "Sí, borrar",
+    "confirmNo": "No, mantener"
+  },
+  "aidEditor": {
+    "newTitle": "Nueva ayuda",
+    "titleLabel": "Nombre de la ayuda",
+    "notYet": "Todavía no",
+    "noAmount": "Sin importe",
+    "save": "Guardar ayuda",
+    "delete": "Borrar esta ayuda",
+    "error": "No se ha podido guardar. Revisa que las fechas sean posteriores a la solicitud.",
+    "metricsTitle": "Lo que te está costando",
+    "waited": "Tiempo de espera",
+    "beforeApplying": "Gastos antes de pedirla",
+    "duringWait": "Gastos durante la espera",
+    "netCost": "Coste que has adelantado",
+    "linked_one": "{{count}} gasto relacionado",
+    "linked_other": "{{count}} gastos relacionados",
+    "stillWaiting": "todavía sin cobrar a {{date}}",
+    "confirmDeleteTitle": "¿Borrar la ayuda?",
+    "confirmDeleteText": "«{{title}}» se borrará. Sus gastos se mantienen, pero sin relacionar.",
+    "confirmDeleteYes": "Sí, borrar",
+    "confirmDeleteNo": "No, mantener",
+    "q": {
+      "aid_type": "¿Qué ayuda has pedido?",
+      "title": "¿Cómo la llamamos?",
+      "status": "¿En qué estado está?",
+      "application_date": "¿Cuándo la solicitaste?",
+      "resolution_date": "¿Cuándo te respondieron?",
+      "payment_start_date": "¿Cuándo cobraste por primera vez?",
+      "amount_granted_cents": "¿Cuánto te concedieron?",
+      "amount_period": "¿Cada cuánto se cobra?",
+      "retroactive_amount_cents": "¿Te pagaron atrasos? ¿Cuánto?"
+    },
+    "label": {
+      "aid_type": "Tipo de ayuda",
+      "title": "Nombre",
+      "status": "Estado",
+      "application_date": "Fecha de solicitud",
+      "resolution_date": "Fecha de respuesta",
+      "payment_start_date": "Primer cobro",
+      "amount_granted_cents": "Importe concedido",
+      "amount_period": "Periodicidad",
+      "retroactive_amount_cents": "Atrasos cobrados"
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "textSize": "Tamaño de la letra",
+    "fontNormal": "Normal",
+    "fontLarge": "Grande",
+    "fontXLarge": "Muy grande",
+    "theme": "Colores",
+    "themeAuto": "Como el móvil",
+    "themeLight": "Claros",
+    "themeDark": "Oscuros",
+    "highContrast": "Contraste alto",
+    "checkin": "Registro diario",
+    "autoAdvance": "Pasar de pregunta al elegir",
+    "autoAdvanceHint": "Si lo quitas, tendrás que pulsar «Continuar» en cada pregunta.",
+    "privacy": "Privacidad y datos",
+    "consents": "Mis permisos",
+    "municipality": "Mi municipio",
+    "noMunicipality": "Sin elegir",
+    "export": "Descargar mis datos",
+    "account": "Mi cuenta",
+    "logout": "Cerrar sesión",
+    "deleteAccount": "Borrar mi cuenta",
+    "version": "Versión {{version}}",
+    "wearable": "Mi pulsera",
+    "wearableOff": "Sin conectar"
+  },
+  "privacy": {
+    "title": "Mis permisos",
+    "intro": "Tú decides qué datos usamos. Puedes cambiarlo cuando quieras.",
+    "on": "Activado",
+    "off": "Desactivado",
+    "grant": "Activar",
+    "revoke": "Desactivar",
+    "essentialNote": "Necesario para usar la app. Si no lo quieres, puedes borrar tu cuenta.",
+    "revokeTitle": "¿Desactivar «{{scope}}»?",
+    "revokeYes": "Sí, desactivar",
+    "revokeNo": "No, mantener"
+  },
+  "deleteAccount": {
+    "title": "¿Borrar tu cuenta?",
+    "text": "Borraremos tus registros, tu agenda, tus gastos, tus ayudas y tu hucha.",
+    "irreversible": "No se puede deshacer.",
+    "yes": "Sí, borrar mi cuenta",
+    "no": "No, volver"
+  },
+  "numberPad": {
+    "label": "Teclado numérico",
+    "delete": "Borrar la última cifra",
+    "comma": "Coma decimal"
+  },
+  "datePicker": {
+    "year": "Año",
+    "month": "Mes",
+    "day": "Día",
+    "monthOf": "Elige el mes de {{year}}",
+    "changeYear": "Cambiar el año",
+    "changeMonth": "Cambiar el mes"
+  },
+  "prediction": {
+    "level": {
+      "very_low": "Riesgo muy bajo de fatiga",
+      "low": "Riesgo bajo de fatiga",
+      "medium": "Riesgo medio de fatiga",
+      "high": "Riesgo alto de fatiga",
+      "very_high": "Riesgo muy alto de fatiga"
+    },
+    "levelShort": {
+      "very_low": "muy bajo",
+      "low": "bajo",
+      "medium": "medio",
+      "high": "alto",
+      "very_high": "muy alto"
+    },
+    "noEstimate": "Aún no podemos estimar tu riesgo",
+    "scale": "Nivel {{n}} de 5",
+    "homeLine": "Riesgo de fatiga mañana: {{level}}.",
+    "whyTitle": "Por qué",
+    "band": {
+      "very_low": "muy baja",
+      "low": "baja",
+      "medium": "moderada",
+      "high": "alta",
+      "very_high": "muy alta"
+    },
+    "reason": {
+      "wearable_today": "Tu pulsera hoy: fatiga {{band}} ({{estimate}} de 10).",
+      "checkin_today": "Hoy has marcado fatiga «{{label}}».",
+      "checkin_minimal": "Hoy has marcado que no tenías fuerzas.",
+      "no_today_data": "Aún no hay datos de hoy. Haz tu registro.",
+      "noEffect": "A ti no suele afectarte.",
+      "unknown": "Aún no sabemos cómo te afecta."
+    },
+    "fact": {
+      "temp_rise": "Mañana sube {{value}} °C.",
+      "temp_drop": "Mañana baja {{value}} °C.",
+      "heat": "Mañana hará {{value}} °C.",
+      "pressure_drop": "Mañana baja la presión.",
+      "intense_activity": "Hoy has hecho actividad intensa."
+    },
+    "pattern": {
+      "temp_rise": "Cuando sube así, sueles tener más fatiga (el {{percent}} % de las veces).",
+      "temp_drop": "Cuando baja así, sueles tener más fatiga (el {{percent}} % de las veces).",
+      "heat": "Con calor sueles tener más fatiga (el {{percent}} % de las veces).",
+      "pressure_drop": "Esos días sueles tener más fatiga (el {{percent}} % de las veces).",
+      "intense_activity": "Al día siguiente sueles tener más fatiga (el {{percent}} % de las veces)."
+    },
+    "learnedTitle": "Lo que vemos en ti",
+    "factorLabel": {
+      "temp_rise": "Días con subida fuerte de temperatura",
+      "temp_drop": "Días con bajada fuerte de temperatura",
+      "heat": "Días de calor",
+      "pressure_drop": "Días con bajada de presión",
+      "intense_activity": "Días después de actividad intensa"
+    },
+    "learnedLine": "Mucha fatiga el {{percent}} % de las veces. Los demás días, el {{otherPercent}} %.",
+    "nothingLearned": "Todavía no vemos ningún patrón claro. Cuantos más días registres, mejor te conoceremos.",
+    "reorganize": "Si lo necesitas, puedes mover o cancelar alguna actividad de mañana.",
+    "connectWearable": "Conectar mi pulsera",
+    "connectHint": "Para afinar la estimación"
+  },
+  "wearable": {
+    "title": "Mi pulsera",
+    "intro": "La pulsera mide tu pulso y tu movimiento. Con esos datos estimamos tu fatiga varias veces al día.",
+    "connected": "Conectada (pulsera simulada)",
+    "notConnected": "No tienes ninguna pulsera conectada.",
+    "latest": "Última lectura: fatiga {{band}}, {{estimate}} de 10 ({{when}}).",
+    "noRecent": "No hay lecturas de las últimas 24 horas.",
+    "readings_one": "{{count}} lectura guardada.",
+    "readings_other": "{{count}} lecturas guardadas.",
+    "connectDemo": "Conectar la pulsera de demostración",
+    "disconnect": "Desconectar y borrar sus datos",
+    "disconnectTitle": "¿Desconectar la pulsera?",
+    "disconnectText": "Borraremos todas las lecturas de la pulsera. Tus registros diarios no se borran.",
+    "disconnectYes": "Sí, desconectar",
+    "disconnectNo": "No, mantener",
+    "noConsent": "Para conectar una pulsera, activa el permiso «Datos de tu pulsera».",
+    "enable": "Activar el permiso",
+    "demoNote": "Pulsera simulada para la demostración: usa datos reales y anónimos de una persona con EM de un estudio de investigación.",
+    "when": {
+      "today": "hoy a las {{time}}",
+      "yesterday": "ayer a las {{time}}"
+    }
+  }
+}
