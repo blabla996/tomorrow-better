@@ -1,11 +1,17 @@
 /** Types of the backend API (SPEC §9). Keep in sync with backend/app/schemas. */
 
 export type Scope =
-  'essential' | 'weather_location' | 'wearable' | 'reward_program' | 'research_anonymized';
+  | 'essential'
+  | 'weather_location'
+  | 'wearable'
+  | 'voice_assistant'
+  | 'reward_program'
+  | 'research_anonymized';
 export const SCOPES: Scope[] = [
   'essential',
   'weather_location',
   'wearable',
+  'voice_assistant',
   'reward_program',
   'research_anonymized',
 ];

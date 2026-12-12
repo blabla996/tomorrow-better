@@ -1,6 +1,6 @@
 # SPEC — Mejórate (MVP de hackathon)
 
-Versión 0.4 · 2026-12-12 · Plazo: día y medio · Demo: móvil Android (Chrome, PWA instalada)
+Versión 0.5 · 2026-12-12 · Plazo: día y medio · Demo: móvil Android (Chrome, PWA instalada)
 
 ---
 
@@ -76,6 +76,23 @@ Si no hay conexión, el check-in se guarda en `localStorage` y se envía al volv
 - [ ] Guardar dos veces el mismo día sobrescribe el registro, no lo duplica.
 - [ ] No hay ningún `input[type=range]` en el frontend.
 - [ ] Todos los botones miden ≥ 56×56 px.
+
+---
+
+### 1.5 Asistente de voz (registro sin tocar la pantalla)
+
+Para quien casi no puede moverse. Funciona como el bot de una llamada: **lee cada pregunta con las opciones numeradas** («Pregunta 1 de 6. ¿Cómo te has encontrado hoy? 1: Muy bien. 2: Bien…») y la persona responde con el **número** o con la **palabra**.
+
+- **Gratis y sin librerías**: `speechSynthesis` del navegador lee en voz alta; `SpeechRecognition` (Chrome, Edge, Safari) pasa la voz a texto. En Firefox no existe y el botón no aparece.
+- **Entradas** (icono de micrófono): «Registrar con la voz» en Inicio (un toque) y «Responder con la voz» en la pantalla de atajos del registro.
+- **Consentimiento `voice_assistant`** (§7), apagado por defecto. En Chrome, **Google transcribe el audio en sus servidores**; la app solo guarda las respuestas, nunca el audio. La primera vez se pide en una pantalla con «Sí, acepto» / «No, gracias».
+- **Preguntas**: las 5 escalas de §1.1 en el mismo orden y con las mismas opciones; los **síntomas se dicen libremente** («hormigueo y dolor», «ninguno») y se reconocen por palabras clave del catálogo, sin contar los negados («no tengo dolor»).
+- **Órdenes**: «repite», «salta» (la pregunta queda sin responder) y «para» (sigue sin voz). Solo cuentan si son todo lo que se dice: «para mí, bien» es una respuesta.
+- **Si no entiende**, vuelve a preguntar; a la segunda vez lo deja sin responder. Una respuesta negada («no he dormido bien») se pregunta otra vez en vez de adivinar.
+- **Al terminar** lee el resumen y pregunta «¿Lo guardo? Di sí o no». Con «sí» guarda y dice el mensaje de agradecimiento y lo ganado; con «no», o si falta alguna respuesta, abre el resumen para cambiarlo tocando.
+- **Siempre se puede tocar**: las opciones numeradas, «Sí, guardar / No, revisar» y «Parar y seguir sin voz» están en pantalla, con objetivos de 56 px.
+- **Tiempos**: escucha hasta 10 s; tras oír algo, 1,3 s de silencio cierran la respuesta (Android a veces no termina solo). No hay límite para el registro: si no oye nada, vuelve a preguntar.
+- Lógica en funciones puras con tests: `frontend/src/features/voice/interpret.ts` (`test/voice.test.ts`).
 
 ---
 
@@ -350,6 +367,7 @@ Resumen de un periodo: total, desglose por categoría y por mes, y gasto vincula
 | `essential` | Sí | Guardar check-ins, agenda, gastos y perfil en el servidor |
 | `weather_location` | No | Guardar el municipio y usar datos del tiempo |
 | `wearable` | No | Conectar la pulsera (simulada en el MVP) y guardar sus lecturas para estimar la fatiga (§4) |
+| `voice_assistant` | No | Usar el asistente de voz del registro (§1.5). En Chrome, Google transcribe el audio; la app no guarda audio |
 | `reward_program` | No | Participar en la ayuda por constancia. Solo se comparte el número de días registrados, nunca datos de salud |
 | `research_anonymized` | No | Donar datos anonimizados para investigación (**solo se guarda la preferencia en el MVP**; la exportación queda para después) |
 
@@ -514,7 +532,7 @@ CREATE TABLE expenses (
 CREATE TABLE consent_records (    -- solo se añaden filas
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id        TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  scope          TEXT NOT NULL CHECK (scope IN ('essential','weather_location','wearable','reward_program','research_anonymized')),
+  scope          TEXT NOT NULL CHECK (scope IN ('essential','weather_location','wearable','voice_assistant','reward_program','research_anonymized')),
   granted        INTEGER NOT NULL CHECK (granted IN (0,1)),
   policy_version TEXT NOT NULL,
   recorded_at    TEXT NOT NULL

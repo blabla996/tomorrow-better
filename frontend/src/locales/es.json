@@ -86,6 +86,12 @@
       "long": "Usamos las últimas 6 horas de pulso, variabilidad del pulso y movimiento para estimar cuánta fatiga tienes. Estos datos se guardan en nuestro servidor, no se envían a nadie y solo tú los ves. En esta versión la pulsera es simulada: usa datos reales y anónimos de una persona con EM que participó en un estudio de investigación.",
       "revokeEffect": "Desconectaremos la pulsera y borraremos todas sus lecturas."
     },
+    "voice_assistant": {
+      "title": "Asistente de voz",
+      "short": "Te leo las preguntas del registro y respondes hablando, sin tocar la pantalla.",
+      "long": "Para pasar tu voz a texto usamos el reconocimiento de voz de tu navegador. En Chrome lo hace Google en sus servidores: recibe el audio de tus respuestas (por ejemplo «fatiga, tres»), no tu nombre. Nosotros solo guardamos las respuestas, nunca el audio. Puedes desactivarlo cuando quieras.",
+      "revokeEffect": "Dejarás de ver el botón del micrófono. Tus registros no se borran."
+    },
     "reward_program": {
       "title": "Ayuda por constancia",
       "short": "Ganas dinero por cada día que registras: de 1 € a 3 € al día. Ahora es una simulación.",
@@ -642,5 +648,38 @@
       "today": "hoy a las {{time}}",
       "yesterday": "ayer a las {{time}}"
     }
+  },
+  "voice": {
+    "homeButton": "Registrar con la voz",
+    "start": "Responder con la voz",
+    "startHint": "Te leo las preguntas y respondes hablando",
+    "intro": "Vamos a hacer tu registro de hoy. Responde con el número o con la palabra. Puedes decir «repite», «salta» o «para».",
+    "questionOf": "Pregunta {{n}} de {{total}}.",
+    "option": "{{n}}: {{label}}.",
+    "symptomsPrompt": "¿Has tenido algún síntoma destacado? Dime cuáles, por ejemplo hormigueo o dolor, o di «ninguno».",
+    "symptomsHelp": "Di los síntomas, por ejemplo «hormigueo y dolor», o «ninguno».",
+    "notUnderstood": "No te he entendido.",
+    "notHeard": "No te he oído.",
+    "giveUp": "La dejo sin responder. Podrás elegirla después.",
+    "incomplete": "Faltan algunas respuestas. Te enseño el resumen para completarlo.",
+    "summary": "Resumen.",
+    "confirm": "¿Lo guardo? Di sí o no.",
+    "confirmTitle": "¿Lo guardo?",
+    "reviewNow": "De acuerdo. Te enseño el resumen para cambiar lo que quieras.",
+    "yes": "Sí, guardar",
+    "no": "No, revisar",
+    "stop": "Parar y seguir sin voz",
+    "heard": "He oído: «{{text}}»",
+    "optionsLabel": "Opciones. También puedes tocarlas.",
+    "micDenied": "No tengo permiso para usar el micrófono. Puedes darlo en los ajustes de Chrome o seguir tocando la pantalla.",
+    "phase": {
+      "speaking": "Te leo la pregunta…",
+      "listening": "Te escucho. Habla ahora.",
+      "thinking": "Un momento…"
+    },
+    "unsupportedTitle": "Este navegador no puede escucharte",
+    "unsupportedText": "El asistente de voz necesita Google Chrome. El navegador con el que has abierto la app no tiene reconocimiento de voz.",
+    "unsupportedHelp": "En los móviles Xiaomi, los enlaces se abren a veces con el navegador de Xiaomi. Copia la dirección de la app y ábrela en Chrome.",
+    "unsupportedContinue": "Seguir tocando la pantalla"
   }
 }

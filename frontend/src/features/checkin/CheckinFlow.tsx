@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { autoAdvance } from '../../app/prefs';
 import { BigButton } from '../../components/ui/BigButton';
@@ -13,9 +13,12 @@ import { formatCents } from '../../lib/money';
 import { enqueueCheckin } from '../../lib/offlineQueue';
 import { useCatalog, useCheckin, useMe, useRefresh } from '../../lib/queries';
 import type { Answers, Checkin, CheckinBody, CheckinMode, CheckinSaved } from '../../lib/types';
+import { isVoiceSupported, speak } from '../voice/speech';
+import { VoiceInterview, type VoiceOutcome } from '../voice/VoiceInterview';
 import { EMPTY_ANSWERS, QUESTIONS, TOTAL_QUESTIONS, VISIBLE_SYMPTOMS } from './questions';
 
-type Step = 'start' | number | 'symptoms' | 'summary';
+type Step =
+  'start' | number | 'symptoms' | 'summary' | 'voiceConsent' | 'voice' | 'voiceUnsupported';
 
 function pickAnswers(checkin: Checkin): Answers {
   return {
@@ -44,10 +47,18 @@ function Flow({ date, existing }: { date: string; existing: Checkin | null }) {
   const me = useMe();
   const catalog = useCatalog();
   const advance = autoAdvance(me.data?.profile.ui_prefs ?? {});
+  const [params] = useSearchParams();
+  const voiceAvailable = isVoiceSupported();
+  const voiceConsent = me.data?.consents.voice_assistant ?? false;
+  const usedVoice = useRef(false);
 
   const startedAt = useRef(performance.now());
   const taps = useRef(0);
-  const [step, setStep] = useState<Step>('start');
+  const [step, setStep] = useState<Step>(() => {
+    if (params.get('voz') !== '1') return 'start';
+    if (!isVoiceSupported()) return 'voiceUnsupported';
+    return me.data?.consents.voice_assistant ? 'voice' : 'voiceConsent';
+  });
   const [mode, setMode] = useState<CheckinMode>(existing?.mode ?? 'full');
   const [answers, setAnswers] = useState<Answers>(
     existing && existing.mode !== 'minimal' ? pickAnswers(existing) : EMPTY_ANSWERS,
@@ -96,6 +107,13 @@ function Flow({ date, existing }: { date: string; existing: Checkin | null }) {
       const data = await api<CheckinSaved>(`/checkins/${date}`, 'PUT', fullBody);
       await refresh('streak', 'checkin', 'rewards', 'prediction');
       setResult({ kind: 'saved', data });
+      if (usedVoice.current) {
+        const reward =
+          data.reward_enabled && data.reward_cents > 0
+            ? ` ${t('checkin.reward', { amount: formatCents(data.reward_cents) })}.`
+            : '';
+        void speak(`${t(data.message_key)}${reward}`, new AbortController().signal);
+      }
     } catch (err) {
       if (err instanceof ApiError && err.isNetwork) {
         enqueueCheckin(date, fullBody);
@@ -123,6 +141,98 @@ function Flow({ date, existing }: { date: string; existing: Checkin | null }) {
 
   if (result) return <Done result={result} />;
 
+  /** Start the voice assistant (asks for its consent the first time). */
+  function startVoice() {
+    tap();
+    if (!voiceAvailable) setStep('voiceUnsupported');
+    else setStep(voiceConsent ? 'voice' : 'voiceConsent');
+  }
+
+  function voiceFinished(voiceAnswers: Answers, outcome: VoiceOutcome) {
+    usedVoice.current = true;
+    setAnswers(voiceAnswers);
+    setMode('full');
+    if (outcome === 'save') {
+      void save({ mode: 'full', ...voiceAnswers });
+      return;
+    }
+    const anyAnswer = QUESTIONS.some((q) => voiceAnswers[q.field] !== null);
+    setStep(anyAnswer ? 'summary' : 'start');
+  }
+
+  async function grantVoice(granted: boolean) {
+    tap();
+    if (!granted) {
+      setStep('start');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await api('/consents/voice_assistant', 'PUT', { granted: true });
+      await refresh('me');
+      setStep('voice');
+    } catch {
+      setError(t('errors.generic'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // ── Voice assistant: this browser cannot listen (Firefox, some phone browsers) ──
+  if (step === 'voiceUnsupported') {
+    return (
+      <StepScreen
+        stepKey="voice-unsupported"
+        title={t('voice.unsupportedTitle')}
+        onBack={() => setStep('start')}
+        footer={
+          <BigButton variant="primary" onClick={() => setStep('start')}>
+            {t('voice.unsupportedContinue')}
+          </BigButton>
+        }
+      >
+        <p className="text-xl">{t('voice.unsupportedText')}</p>
+        <p className="text-lg">{t('voice.unsupportedHelp')}</p>
+      </StepScreen>
+    );
+  }
+
+  // ── Voice assistant: consent, then the questions read aloud ──
+  if (step === 'voiceConsent') {
+    return (
+      <StepScreen
+        stepKey="voice-consent"
+        title={t('consent.voice_assistant.title')}
+        onBack={() => setStep('start')}
+        footer={
+          <div className="grid grid-cols-1 gap-4 min-[22rem]:grid-cols-2">
+            <BigButton variant="secondary" disabled={busy} onClick={() => void grantVoice(false)}>
+              {t('consent.no')}
+            </BigButton>
+            <BigButton variant="secondary" disabled={busy} onClick={() => void grantVoice(true)}>
+              {t('consent.yes')}
+            </BigButton>
+          </div>
+        }
+      >
+        <p className="text-xl">{t('consent.voice_assistant.short')}</p>
+        <p className="text-lg">{t('consent.voice_assistant.long')}</p>
+        {error && <ErrorMessage>{error}</ErrorMessage>}
+      </StepScreen>
+    );
+  }
+
+  if (step === 'voice') {
+    return (
+      <VoiceInterview
+        initial={answers}
+        symptomCodes={(catalog.data ?? []).map((s) => s.code)}
+        onFinish={voiceFinished}
+      />
+    );
+  }
+
   // ── Screen 0: shortcuts ──
   if (step === 'start') {
     return (
@@ -133,6 +243,9 @@ function Flow({ date, existing }: { date: string; existing: Checkin | null }) {
         onBack={goBack}
       >
         <div className="flex flex-col gap-4">
+          <BigButton variant="option" icon="mic" hint={t('voice.startHint')} onClick={startVoice}>
+            {t('voice.start')}
+          </BigButton>
           <BigButton
             variant="option"
             icon="copy"

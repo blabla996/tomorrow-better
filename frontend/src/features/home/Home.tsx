@@ -42,15 +42,20 @@ export function Home() {
       title={name ? t('home.helloName', { name }) : t('home.hello')}
       subtitle={capitalize(formatLong(todayISO()))}
       actions={
-        registered ? (
-          <BigButton variant="secondary" icon="check" onClick={() => navigate('/registro')}>
-            {t('home.editToday')}
+        <>
+          {registered ? (
+            <BigButton variant="secondary" icon="check" onClick={() => navigate('/registro')}>
+              {t('home.editToday')}
+            </BigButton>
+          ) : (
+            <BigButton variant="primary" icon="heart" onClick={() => navigate('/registro')}>
+              {t('home.checkin')}
+            </BigButton>
+          )}
+          <BigButton variant="secondary" icon="mic" onClick={() => navigate('/registro?voz=1')}>
+            {t('voice.homeButton')}
           </BigButton>
-        ) : (
-          <BigButton variant="primary" icon="heart" onClick={() => navigate('/registro')}>
-            {t('home.checkin')}
-          </BigButton>
-        )
+        </>
       }
     >
       {pending > 0 && <Notice>{t('home.pending', { count: pending })}</Notice>}

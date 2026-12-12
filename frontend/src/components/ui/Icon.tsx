@@ -57,6 +57,14 @@ const ICONS = {
   print: { d: ['M7 9V3h10v6', 'M5 9h14v8H5z', 'M8 14h8v7H8z'] },
   move: { d: ['M4 12h14', 'M14 7l5 5-5 5', 'M4 5v14'] },
   heart: { d: ['M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'] },
+  mic: {
+    d: [
+      'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z',
+      'M5.5 11a6.5 6.5 0 0 0 13 0',
+      'M12 17.5V21',
+      'M9 21h6',
+    ],
+  },
   // Wristband: round face with strap above and below.
   watch: {
     d: ['M9 7.5L9.5 3h5l.5 4.5', 'M9 16.5l.5 4.5h5l.5-4.5', 'M12 10v2.5l1.5 1'],

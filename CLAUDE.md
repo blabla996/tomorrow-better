@@ -43,6 +43,7 @@
 | Tipografía | Atkinson Hyperlegible (archivos locales en `public/fonts`) | |
 | Textos | `react-i18next` con `src/locales/es.json` | Ningún texto escrito a mano en los componentes |
 | Gráficos | Recharts | Siempre acompañados de un texto o una tabla |
+| Voz | `speechSynthesis` + `SpeechRecognition` del navegador | Gratis, sin librerías ni keys. Requiere el consentimiento `voice_assistant` (en Chrome, Google transcribe el audio) |
 | Backend | Python 3.12 + FastAPI + Pydantic v2 | Gestor de paquetes: `uv` |
 | BD | SQLite + SQLModel | Sin Alembic en el MVP: `create_all` + script de *seed* |
 | Tiempo | Open-Meteo vía `httpx` | Sin clave de API |

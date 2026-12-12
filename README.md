@@ -146,6 +146,14 @@ Para empezar de cero, borra `data/app.db` y vuelve a ejecutar `uv run python -m 
 4. Si haces el registro de hoy con fatiga «Agotador/a» o pulsas «Hoy no tengo fuerzas», el riesgo de mañana sube a «muy alto».
 5. **Ajustes → Mi pulsera**: conectar o desconectar la pulsera simulada (con confirmación). Un usuario nuevo ve el permiso «Datos de tu pulsera» en el alta.
 
+### Registro con la voz
+
+En Inicio, **«Registrar con la voz»** (icono de micrófono). La primera vez pide el permiso «Asistente de voz». Después lee cada pregunta con sus opciones numeradas: responde con el número («dos») o la palabra («agotada»). Puedes decir «repite», «salta» o «para». Al final dice el resumen y pregunta «¿Lo guardo?»: di «sí».
+
+- Necesita **Chrome** y que el móvil dé permiso al micrófono (la primera vez lo pregunta). Funciona con `https` (túnel) o `localhost` (cable).
+- En Chrome, Google pasa la voz a texto; la app no guarda audio.
+- Las opciones se pueden tocar también si la voz falla.
+
 `seed_demo` deja a Lucía sin registro de hoy, para hacerlo en directo. Hasta entonces, la estimación usa la pulsera y el patrón de temperatura.
 
 ---

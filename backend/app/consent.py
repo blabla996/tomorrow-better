@@ -13,6 +13,7 @@ SCOPES = (
     "essential",
     "weather_location",
     "wearable",
+    "voice_assistant",  # browser speech: Google transcribes the audio in Chrome
     "reward_program",
     "research_anonymized",
 )
